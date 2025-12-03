@@ -1,0 +1,344 @@
+/* ============================================================
+   🎨 VARIABLES & CONFIGURACIÓN
+   ============================================================ */
+:root {
+    /* Paleta Principal (Moderna y Vibrante) */
+    --primary: #3a7bd5;
+    /* Azul Real */
+    --primary-dark: #2c5ba3;
+    --primary-gradient: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 100%);
+    /* Degradado insignia */
+
+    /* Colores de Estado */
+    --success: #00b09b;
+    /* Verde menta oscuro */
+    --success-gradient: linear-gradient(to right, #00b09b, #96c93d);
+    --danger: #ff5f6d;
+    /* Rojo suave */
+    --danger-gradient: linear-gradient(to right, #ff5f6d, #ffc371);
+    --warning: #f7971e;
+    --warning-gradient: linear-gradient(to right, #f7971e, #ffd200);
+
+    /* Fondos y Texto (Modo Claro) */
+    --bg-body: #f3f6fd;
+    /* Azul grisáceo muy pálido (más limpio que el gris) */
+    --bg-card: #ffffff;
+    --text-main: #2d3748;
+    /* Gris oscuro elegante */
+    --text-muted: #718096;
+
+    /* Efectos */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.02);
+    --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.05);
+    /* Sombra flotante moderna */
+    --radius: 12px;
+}
+
+/* ============================================================
+   🌐 ESTILOS GENERALES (MODO CLARO)
+   ============================================================ */
+
+body#page-top {
+    font-family: 'Poppins', 'Nunito', sans-serif;
+    /* Poppins es más moderna para títulos */
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- SIDEBAR (Barra Lateral) --- */
+.sidebar {
+    background: #1a1c23;
+    /* Casi negro, mate elegante */
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar .nav-link {
+    color: #a0aec0;
+    font-weight: 500;
+    border-radius: 8px;
+    margin: 0 10px;
+    transition: all 0.3s ease;
+}
+
+.sidebar .nav-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(4px);
+}
+
+.sidebar .nav-item.active>.nav-link {
+    background: var(--primary-gradient);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+    /* Resplandor sutil */
+}
+
+/* --- TOPBAR --- */
+.topbar,
+.navbar.bg-white {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px);
+    /* Efecto vidrio esmerilado */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: var(--shadow-sm);
+}
+
+/* --- CARDS (Tarjetas) --- */
+.card {
+    border: none;
+    border-radius: var(--radius);
+    background-color: var(--bg-card);
+    box-shadow: var(--shadow-md);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+}
+
+/* ============================================================
+   🛠️ CORRECCIONES ESPECÍFICAS PARA LA LISTA DE CITAS
+   ============================================================ */
+
+/* 1. Header de la Tarjeta (Barra Azul) mejorado */
+.card-header {
+    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important;
+    /* Degradado Real */
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: none;
+}
+
+/* Texto del título "Lista de Citas" */
+.card-header h6,
+.card-header h1,
+.card-header .m-0 {
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+/* Inputs de fecha y botones dentro del header */
+.card-header input[type="date"] {
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 6px;
+    margin-right: 5px;
+    font-size: 0.85rem;
+}
+
+.card-header input[type="date"]::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* 2. Tabla Compacta y Profesional */
+.table-responsive {
+    padding: 0;
+    /* Quitar padding extra */
+}
+
+.table {
+    width: 100% !important;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* Encabezados de tabla (Thead) */
+.table thead th {
+    background-color: #f1f5f9;
+    /* Gris muy suave */
+    color: #475569;
+    /* Gris oscuro legible */
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.8px;
+    border-bottom: 2px solid #e2e8f0;
+    padding: 12px 10px;
+    vertical-align: middle;
+}
+
+/* Celdas del cuerpo (Tbody) */
+.table tbody td {
+    color: #334155;
+    font-size: 0.85rem;
+    padding: 10px 10px;
+    /* Reducir altura de filas */
+    vertical-align: middle;
+    /* Centrar verticalmente */
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* Filas alternas para mejor lectura */
+.table tbody tr:nth-of-type(odd) {
+    background-color: #ffffff;
+}
+
+.table tbody tr:nth-of-type(even) {
+    background-color: #f8fafc;
+}
+
+.table tbody tr:hover {
+    background-color: #e0f2fe !important;
+    /* Azul muy pálido al pasar el mouse */
+}
+
+/* 3. Botones de Acción (Editar/Eliminar) - CORRECCIÓN CRÍTICA */
+/* Transformamos esos círculos grandes en botones compactos */
+.table .btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    /* Cuadrado redondeado */
+    margin: 0 2px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    /* Sombra suave, no brillo */
+    font-size: 0.8rem;
+    transition: transform 0.2s;
+}
+
+.table .btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Colores específicos para acciones */
+.btn-warning {
+    background-color: #f59e0b !important;
+    /* Ámbar moderno */
+    border-color: #f59e0b !important;
+    color: white !important;
+}
+
+.btn-danger {
+    background-color: #ef4444 !important;
+    /* Rojo moderno */
+    border-color: #ef4444 !important;
+}
+
+.btn-success {
+    background-color: #10b981 !important;
+    /* Esmeralda */
+    border-color: #10b981 !important;
+}
+
+/* 4. Controles de DataTables (Buscar y Mostrar) */
+.dataTables_wrapper .dataTables_filter input {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 5px 10px;
+    margin-left: 5px;
+    outline: none;
+}
+
+.dataTables_wrapper .dataTables_filter input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.dataTables_wrapper .dataTables_length select {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px;
+}
+
+/* ============================================================
+   🌙 MODO OSCURO (DARK MODE - PROFESSIONAL)
+   ============================================================ */
+/* Usamos tonos "Slate" (Gris azulado) en lugar de negro puro */
+
+body.dark-mode,
+body.dark-mode #content-wrapper,
+body.dark-mode .container-fluid {
+    background-color: #0f172a !important;
+    /* Slate 900 */
+    color: #cbd5e1 !important;
+    /* Slate 300 */
+}
+
+/* Tarjetas Oscuras */
+body.dark-mode .card {
+    background-color: #1e293b !important;
+    /* Slate 800 */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid #334155;
+}
+
+body.dark-mode .card-header {
+    /* Mantenemos el degradado pero un poco más oscuro si se desea, 
+       o lo dejamos igual para resaltar */
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    color: #fff !important;
+    border-bottom: 1px solid #334155;
+}
+
+/* Textos en Dark Mode */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6,
+body.dark-mode strong {
+    color: #f1f5f9 !important;
+    /* Casi blanco */
+}
+
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode label {
+    color: #94a3b8 !important;
+}
+
+/* Tablas en Dark Mode */
+body.dark-mode .table {
+    color: #cbd5e1 !important;
+}
+
+body.dark-mode .table thead th {
+    background-color: #0f172a !important;
+    /* Header oscuro */
+    color: #94a3b8 !important;
+    border-bottom: 1px solid #334155;
+}
+
+body.dark-mode .table tbody tr:hover {
+    background-color: #334155 !important;
+}
+
+body.dark-mode .table td {
+    border-top: 1px solid #334155;
+}
+
+/* Navbar/Sidebar en Dark Mode */
+body.dark-mode .navbar,
+body.dark-mode .topbar {
+    background-color: #1e293b !important;
+    border-bottom: 1px solid #334155;
+}
+
+body.dark-mode .sidebar {
+    background-color: #0f172a !important;
+    border-right: 1px solid #334155;
+}
+
+/* Inputs en Dark Mode (si los hay) */
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    color: #fff;
+}
+
+body.dark-mode .footer {
+    background-color: #0f172a !important;
+    border-top: 1px solid #334155;
+}

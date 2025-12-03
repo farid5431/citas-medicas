@@ -1,0 +1,234 @@
+/* ============================================================
+   🌿 ESTILOS MEJORADOS PARA CONSULTORIO DENTAL CARISMA
+   ============================================================ */
+
+/* --- Paleta de Colores --- */
+:root {
+    --color-primario: #3498db;
+    --color-primario-hover: #2e86c1;
+    --color-secundario: #1abc9c;
+    --color-fondo: #f4f7fb;
+    --color-texto: #2d3436;
+    --color-texto-secundario: #7f8c8d;
+    --color-borde: #dfe6e9;
+    --color-blanco: #ffffff;
+    --sombra-suave: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Reset y comportamiento general --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   🔐 ESTILOS DEL LOGIN (Moderno & Minimalista)
+   ============================================================ */
+
+/* 1. Fondo de Pantalla Inmersivo */
+body.login-body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    /* Degradado 'Royal Blue' intenso para el fondo */
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto decorativo de fondo (Círculos difusos opcionales) */
+body.login-body::before,
+body.login-body::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    z-index: 0;
+}
+
+body.login-body::before {
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.1);
+    top: -50px;
+    left: -50px;
+}
+
+body.login-body::after {
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.1);
+    bottom: -50px;
+    right: -50px;
+}
+
+/* 2. Logo / Título Principal */
+.logo-container {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    z-index: 1;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Agregamos un icono de diente ficticio antes del texto */
+.logo-container::before {
+    content: '\f5c9';
+    /* Código de FontAwesome para diente (tooth) */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 2.5rem;
+}
+
+/* 3. Tarjeta de Login (Card) */
+.login-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 400px;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    z-index: 1;
+    transition: transform 0.3s ease;
+}
+
+.login-card:hover {
+    transform: translateY(-5px);
+}
+
+.login-card h1 {
+    font-size: 1.75rem;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+/* 4. Inputs y Campos */
+.input-group {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+.input-group label {
+    display: block;
+    color: #475569;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Estilo base del input */
+.input-wrapper input {
+    width: 100%;
+    padding: 12px 15px 12px 45px;
+    /* Espacio a la izq para el icono */
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+    background-color: #f8fafc;
+    color: #334155;
+}
+
+/* Iconos dentro del input (Usuario y Candado) */
+.input-wrapper .fa-user,
+.input-wrapper .fa-lock {
+    position: absolute;
+    left: 15px;
+    color: #94a3b8;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+/* Icono del Ojo (Mostrar contraseña) */
+.input-wrapper .fa-eye,
+.input-wrapper .fa-eye-slash {
+    position: absolute;
+    right: 15px;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+/* Efectos al hacer click/focus */
+.input-wrapper input:focus {
+    border-color: #3b82f6;
+    background-color: #fff;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.input-wrapper input:focus+i,
+/* Esto puede fallar dependiendo del orden HTML */
+.input-wrapper:focus-within i {
+    color: #3b82f6;
+}
+
+.input-wrapper .fa-eye:hover {
+    color: #3b82f6;
+}
+
+/* 5. Botón de Entrar */
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 1rem;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.5);
+    filter: brightness(1.1);
+}
+
+.btn-submit i {
+    transition: transform 0.3s ease;
+}
+
+.btn-submit:hover i {
+    transform: translateX(5px);
+}
+
+/* 6. Footer (Créditos) */
+.footer-text {
+    margin-top: 2rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+    z-index: 1;
+}
